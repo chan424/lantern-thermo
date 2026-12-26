@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lantern Thermo — Thermal Laboratory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Lantern Thermo</h1>
+    <p>Interactive thermal laboratory · adjust power, material, and insulation</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <h2>Setup</h2>
+      <label>
+        Material
+        <select id="material">
+          <option value="water" data-c="4186" data-name="Water">Water</option>
+          <option value="aluminum" data-c="900" data-name="Aluminum">Aluminum</option>
+          <option value="copper" data-c="385" data-name="Copper">Copper</option>
+          <option value="iron" data-c="450" data-name="Iron">Iron</option>
+          <option value="glass" data-c="840" data-name="Glass">Glass</option>
+          <option value="wood" data-c="1700" data-name="Wood">Wood</option>
+        </select>
+      </label>
+
+      <label>
+        Mass <span id="mass-val">100</span> g
+        <input type="range" id="mass" min="20" max="500" value="100" step="10">
+      </label>
+
+      <label>
+        Heater power <span id="power-val">10</span> W
+        <input type="range" id="power" min="0" max="60" value="10" step="1">
+      </label>
+
+      <label>
+        Insulation <span id="insul-val">5</span> / 10
+        <input type="range" id="insulation" min="0" max="10" value="5" step="1">
+      </label>
+
+      <label>
+        Ambient temperature <span id="ambient-val">22</span> °C
+        <input type="range" id="ambient" min="5" max="40" value="22" step="1">
+      </label>
+
+      <div class="buttons">
+        <button id="start">Start heating</button>
+        <button id="reset" class="secondary">Reset</button>
+      </div>
+    </section>
+
+    <section class="lab">
+      <div class="thermometer-wrap">
+        <div class="thermometer">
+          <div class="thermo-fill" id="thermo-fill"></div>
+          <div class="thermo-bulb"></div>
+        </div>
+        <div class="temp-readout">
+          <span id="temp">22.0</span> °C
+        </div>
+        <p class="note" id="rate">Heating rate: —</p>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="chart" width="640" height="280"></canvas>
+        <p class="note">Temperature over time · energy input shown in theory line</p>
+      </div>
+    </section>
+
+    <section class="info">
+      <h2>Theory</h2>
+      <p>Energy in = power × time. Temperature rise ≈ energy / (mass × specific heat), reduced by heat loss that grows with the temperature difference and falls with better insulation.</p>
+      <dl>
+        <dt>Specific heat</dt>
+        <dd id="c-val">4186 J/kg·K</dd>
+        <dt>Mass</dt>
+        <dd id="mass-info">0.100 kg</dd>
+        <dt>Expected rate (no loss)</dt>
+        <dd id="ideal-rate">—</dd>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>Local only · settings and last run saved in your browser. No accounts.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
